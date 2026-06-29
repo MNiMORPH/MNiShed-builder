@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "mnished-builder: Build MNiShed calibration studies from a watershed config"
+abstract: >-
+  mnished-builder is the orchestrator of MNiShed's producer/consumer input
+  pipeline. From a one-screen watershed config — a USGS gauge ID, a projection,
+  a forcing period, and warm-start parameter values — it generates the per-decade
+  calibration scaffolding and the GRASS forcing-data pipeline scripts that drive
+  the GRASS-addon producers (v.in.waterdata, v.in.ghcn, v.interp.timeseries,
+  db.out.hydroravens) to build MNiShed's forcing CSV and config YAML. It does not
+  import GRASS — it emits shell scripts that call the addons — so it is pure
+  Python and its generation logic is testable without a GRASS install.
+authors:
+- family-names: "Wickert"
+  given-names: "Andrew D."
+  orcid: "https://orcid.org/0000-0002-9545-3365"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/MNiMORPH/MNiShed-builder"
+keywords:
+  - hydrology
+  - MNiShed
+  - GRASS GIS
+  - watershed
+  - forcing data
+  - calibration
+version: 0.1.0
