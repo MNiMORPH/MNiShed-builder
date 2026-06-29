@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    name: Run test suite (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # MNiShed is an optional dependency: the study generation and its tests need
+      # no model, and the `validate` tests monkeypatch the contract check, so the
+      # suite runs fully GRASS-free and MNiShed-free.
+      - name: Install package and test dependencies
+        run: pip install '.[test]'
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
