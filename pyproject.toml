@@ -13,6 +13,11 @@ keywords = ["hydrology", "MNiShed", "GRASS GIS", "watershed", "forcing data"]
 dependencies = ["pyyaml"]
 dynamic = ["version"]
 
+[project.urls]
+Homepage = "https://github.com/MNiMORPH/MNiShed-builder"
+Repository = "https://github.com/MNiMORPH/MNiShed-builder"
+Issues = "https://github.com/MNiMORPH/MNiShed-builder/issues"
+
 [project.scripts]
 mnished-builder = "mnished_builder.cli:main"
 
